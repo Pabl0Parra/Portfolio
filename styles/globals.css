@@ -260,6 +260,7 @@ section, footer { scroll-margin-top: var(--hdr); }
   cursor: zoom-in; transition: transform 0.35s var(--ease);
 }
 .shot__expand:hover, .shot__expand:focus-visible { transform: scale(1.08); }
+.shot__expand--live { cursor: pointer; }
 .shot:hover .shot__img img, .shot:focus-within .shot__img img { transform: scale(1.06); filter: brightness(0.75); }
 .shot:hover .shot__desc, .shot:focus-within .shot__desc { max-height: 8rem; opacity: 1; }
 
