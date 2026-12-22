@@ -376,6 +376,22 @@ export const professionalProjects = [
     stack: ["Python", "PyQt5", "pandas", "ReportLab", "pyproj", "PyInstaller"],
   },
   {
+    name: "VisionLog",
+    featured: true,
+    desc: "Offline Android app that guides field technicians through the photo documentation of every buoy operation and exports a branded PDF report.",
+    highlights: [
+      "Step-by-step capture with a reference photo and HSE note",
+      "Each photo checked against its reference before it is accepted",
+      "Operation, Incidence and ExWorks workflows across 7 equipment packages",
+      "Photos and PDF report exported together in one tap",
+    ],
+    video: {
+      src: "/video/visionlog.mp4",
+      poster: "/video/visionlog-poster.jpg",
+    },
+    stack: ["React Native", "Expo", "TypeScript", "Reanimated", "Jest", "Maestro"],
+  },
+  {
     name: "Buoy Fleet Monitoring",
     desc: "Monitoring of a fleet of 40 buoys deployed worldwide. Live dashboards give the operations team visibility of every unit's status and data flow.",
     stack: [],
@@ -388,11 +404,6 @@ export const professionalProjects = [
   {
     name: "Client Data Portal",
     desc: "Administrative web portal where clients access, explore and visualise the data collected by their buoys.",
-    stack: [],
-  },
-  {
-    name: "Offshore Reporting App",
-    desc: "Internal mobile app used offshore to report operations and incidents, with photo capture.",
     stack: [],
   },
 ];
