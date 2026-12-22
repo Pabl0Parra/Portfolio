@@ -392,6 +392,21 @@ export const professionalProjects = [
     stack: ["React Native", "Expo", "TypeScript", "Reanimated", "Jest", "Maestro"],
   },
   {
+    name: "RefSync · Photo Procedure Extractor",
+    featured: true,
+    desc: "Turns the photo procedure PDFs into the data VisionLog runs on: it reads each procedure's requirements table and figures, then generates the JSON, WebP reference images and TypeScript image map the app loads.",
+    highlights: [
+      "Document profile detected per procedure: FLS200, Mooring, ExWorks",
+      "Each figure matched to its caption and converted to WebP",
+      "Batch runs staged and promoted all or nothing, with rollback",
+      "Covered by 267 automated tests",
+    ],
+    images: [
+      { label: "How it works", src: "/img/projects/pdf-extractor-diagram.svg" },
+    ],
+    stack: ["Python", "pdfplumber", "PyMuPDF", "Pillow", "pytest"],
+  },
+  {
     name: "Buoy Fleet Monitoring",
     desc: "Monitoring of a fleet of 40 buoys deployed worldwide. Live dashboards give the operations team visibility of every unit's status and data flow.",
     stack: [],
