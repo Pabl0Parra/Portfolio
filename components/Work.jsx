@@ -41,7 +41,9 @@ const Card = ({ p, i, n, progress, onMedia }) => {
           ) : img ? (
             <button className="case__zoom" onClick={() => onMedia({ image: img.src, alt: `${p.name} screenshot` })} aria-label={`Expand ${p.name} image to full size`}>
               <img src={img.src} alt="" />
-              <span className="case__zoomTag" aria-hidden="true">Click to expand</span>
+              <span className="case__playIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
             </button>
           ) : null}
         </div>

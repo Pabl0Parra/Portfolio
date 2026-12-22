@@ -432,6 +432,12 @@ export const projects = [
     link: "https://pabl0parra.github.io/RawCut/",
   },
   {
+    name: "ImageScout",
+    image: "/img/projects/imagescout.jpg",
+    desc: "Windows image launcher: Google Images search in tabs, an offline Vault and on-device background removal. Made with Electron, React & Vite.",
+    github: "https://github.com/Pabl0Parra/ImageScout",
+  },
+  {
     name: "JobMatch",
     image:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1677687347/login_ccir9u.jpg",

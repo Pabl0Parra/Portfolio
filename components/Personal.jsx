@@ -3,7 +3,7 @@ import { projects } from '../portfolio';
 
 const ease = [0.22, 1, 0.36, 1];
 
-export default function Personal() {
+export default function Personal({ onMedia }) {
   return (
     <section id="projects" className="personal">
       <h2 className="section-title">Personal projects</h2>
@@ -21,6 +21,9 @@ export default function Personal() {
             <div className="shot__img">
               <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" />
             </div>
+            <button className="shot__expand" onClick={() => onMedia({ image: p.image, alt: `${p.name} screenshot` })} aria-label={`Expand ${p.name} screenshot to full size`}>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
             <div className="shot__body">
               <h3 className="shot__title">{p.name}</h3>
               <p className="shot__desc">{p.desc}</p>

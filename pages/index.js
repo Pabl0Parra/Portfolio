@@ -21,7 +21,7 @@ export default function Home() {
         <Stack />
         <Work onMedia={setMedia} />
         <Skills />
-        <Personal />
+        <Personal onMedia={setMedia} />
         <Experience />
       </main>
       <Contact />
