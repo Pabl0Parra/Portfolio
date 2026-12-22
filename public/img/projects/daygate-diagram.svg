@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="DayGate: a time gate and per-sensor checks detect a completed day, the day waits in a pending ledger while the processing pipeline runs, and the buoy's completion date is committed only after every step succeeds.">
+  <style>
+    text { font-family: "Segoe UI", Inter, Arial, sans-serif; fill: #e6eef8; }
+    .muted { fill: #8fa3bf; }
+    .panel { fill: #14274a; stroke: #24406b; stroke-width: 2; }
+    .box { fill: #1b3158; stroke: #2c4a7a; stroke-width: 2; }
+    .h { font-size: 30px; font-weight: 700; }
+    .t { font-size: 22px; font-weight: 600; }
+    .s { font-size: 18px; }
+    .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 18px; }
+    .flow { stroke: #11cdef; stroke-width: 3; fill: none; stroke-dasharray: 10 12; animation: flow 1.4s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -44; } }
+
+    /* 12 s master timeline; base styles = final state, so reduced motion shows a complete picture */
+    .hand { transform-origin: 200px 300px; animation: hand 12s linear infinite; }
+    @keyframes hand { 0% { transform: rotate(-120deg); } 12%, 100% { transform: rotate(15deg); } }
+    .gate-closed { animation: gclosed 12s infinite; opacity: 0; }
+    @keyframes gclosed { 0%, 11% { opacity: 1; } 13%, 100% { opacity: 0; } }
+    .gate-open { animation: gopen 12s infinite; }
+    @keyframes gopen { 0%, 11% { opacity: 0; } 13%, 100% { opacity: 1; } }
+
+    .scan { opacity: 0; }
+    .scan1 { animation: scan1 12s infinite; } .scan2 { animation: scan2 12s infinite; } .scan3 { animation: scan3 12s infinite; }
+    @keyframes scan1 { 0%, 14% { opacity: 0; transform: translateX(0); } 15% { opacity: .9; } 19% { opacity: .9; transform: translateX(-200px); } 20%, 100% { opacity: 0; transform: translateX(-200px); } }
+    @keyframes scan2 { 0%, 20% { opacity: 0; transform: translateX(0); } 21% { opacity: .9; } 25% { opacity: .9; transform: translateX(-200px); } 26%, 100% { opacity: 0; transform: translateX(-200px); } }
+    @keyframes scan3 { 0%, 26% { opacity: 0; transform: translateX(0); } 27% { opacity: .9; } 31% { opacity: .9; transform: translateX(-200px); } 32%, 100% { opacity: 0; transform: translateX(-200px); } }
+    .ok1 { animation: ok1 12s infinite; } .ok2 { animation: ok2 12s infinite; } .ok3 { animation: ok3 12s infinite; }
+    @keyframes ok1 { 0%, 19% { opacity: 0; } 20%, 100% { opacity: 1; } }
+    @keyframes ok2 { 0%, 25% { opacity: 0; } 26%, 100% { opacity: 1; } }
+    @keyframes ok3 { 0%, 31% { opacity: 0; } 32%, 100% { opacity: 1; } }
+
+    .done { transform-origin: 790px 320px; animation: done 12s infinite; }
+    @keyframes done { 0%, 34% { opacity: 0; transform: scale(.4); } 37% { opacity: 1; transform: scale(1.12); } 39%, 100% { opacity: 1; transform: scale(1); } }
+
+    .chip { animation: chip 12s infinite; }
+    @keyframes chip {
+      0%, 35% { opacity: 0; transform: translate(0, 0); }
+      38% { opacity: 1; transform: translate(0, 0); }
+      48%, 80% { opacity: 1; transform: translate(460px, -210px); }
+      87% { opacity: 1; transform: translate(460px, 114px); }
+      89%, 100% { opacity: 0; transform: translate(460px, 114px); }
+    }
+    .pending { animation: pending 12s infinite; }
+    @keyframes pending { 0%, 47% { opacity: 1; } 48%, 86% { opacity: 0; } 88%, 100% { opacity: 1; } }
+
+    .token { animation: token 12s infinite; }
+    @keyframes token { 0%, 50% { opacity: 0; transform: translateX(0); } 51% { opacity: 1; transform: translateX(0); } 77% { opacity: 1; transform: translateX(540px); } 79%, 100% { opacity: 0; transform: translateX(540px); } }
+    .st1 { animation: st1 12s infinite; } .st2 { animation: st2 12s infinite; } .st3 { animation: st3 12s infinite; }
+    @keyframes st1 { 0%, 55% { stroke: #2c4a7a; } 56%, 92% { stroke: #2dce89; } 96%, 100% { stroke: #2c4a7a; } }
+    @keyframes st2 { 0%, 64% { stroke: #2c4a7a; } 65%, 92% { stroke: #2dce89; } 96%, 100% { stroke: #2c4a7a; } }
+    @keyframes st3 { 0%, 73% { stroke: #2c4a7a; } 74%, 92% { stroke: #2dce89; } 96%, 100% { stroke: #2c4a7a; } }
+
+    .oldv { animation: oldv 12s infinite; opacity: 0; }
+    @keyframes oldv { 0%, 85% { opacity: 1; } 87%, 100% { opacity: 0; } }
+    .newv { animation: newv 12s infinite; }
+    @keyframes newv { 0%, 85% { opacity: 0; } 87%, 100% { opacity: 1; } }
+    .valbox { animation: valbox 12s infinite; }
+    @keyframes valbox { 0%, 85% { stroke: #2c4a7a; } 87%, 95% { stroke: #2dce89; } 100% { stroke: #2c4a7a; } }
+    .cleared { animation: cleared 12s infinite; }
+    @keyframes cleared { 0%, 87% { opacity: 0; } 89%, 98% { opacity: 1; } 100% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .chip, .token, .scan { opacity: 0; }
+    }
+  </style>
+
+  <rect width="1600" height="1000" fill="#0c1a30"/>
+
+  <!-- ============ 1 · DETECT ============ -->
+  <rect class="panel" x="60" y="100" width="860" height="460" rx="20"/>
+  <text class="h" x="92" y="150">1 · Detect</text>
+  <text class="s muted" x="250" y="150">Is the day's data complete for every sensor?</text>
+
+  <!-- Gate 1: system time gate -->
+  <rect class="box" x="90" y="185" width="220" height="345" rx="14"/>
+  <circle cx="200" cy="300" r="60" fill="#0f2140" stroke="#3a5a8c" stroke-width="3"/>
+  <g stroke="#3a5a8c" stroke-width="3">
+    <line x1="200" y1="246" x2="200" y2="256"/><line x1="254" y1="300" x2="244" y2="300"/>
+    <line x1="200" y1="354" x2="200" y2="344"/><line x1="146" y1="300" x2="156" y2="300"/>
+  </g>
+  <line class="hand" x1="200" y1="300" x2="200" y2="258" stroke="#11cdef" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="300" r="6" fill="#11cdef"/>
+  <text class="t" x="200" y="402" text-anchor="middle">Time gate</text>
+  <text class="s muted" x="200" y="430" text-anchor="middle">next day + 00:30</text>
+  <g class="gate-closed">
+    <rect x="140" y="455" width="120" height="40" rx="20" fill="#3b1d2b" stroke="#f5365c" stroke-width="2"/>
+    <text class="s" x="200" y="481" text-anchor="middle" style="fill:#f5365c">Closed</text>
+  </g>
+  <g class="gate-open">
+    <rect x="140" y="455" width="120" height="40" rx="20" fill="#163a33" stroke="#2dce89" stroke-width="2"/>
+    <text class="s" x="200" y="481" text-anchor="middle" style="fill:#2dce89">Open</text>
+  </g>
+
+  <path class="flow" d="M312 357 H362"/>
+
+  <!-- Gate 2: per-sensor data gate -->
+  <rect class="box" x="370" y="185" width="300" height="345" rx="14"/>
+  <text class="t" x="392" y="222">Sensor files</text>
+  <text class="s muted" x="392" y="248">read tail-first · latest timestamp</text>
+  <clipPath id="rows"><rect x="380" y="262" width="280" height="250"/></clipPath>
+  <g clip-path="url(#rows)">
+    <rect class="scan scan1" x="610" y="268" width="60" height="44" fill="#11cdef" opacity="0"/>
+    <rect class="scan scan2" x="610" y="328" width="60" height="44" fill="#11cdef" opacity="0"/>
+    <rect class="scan scan3" x="610" y="388" width="60" height="44" fill="#11cdef" opacity="0"/>
+  </g>
+  <g>
+    <rect x="392" y="274" width="24" height="32" rx="3" fill="#2c4a7a"/><text class="mono" x="428" y="297">LIDAR.dat</text>
+    <rect x="392" y="334" width="24" height="32" rx="3" fill="#2c4a7a"/><text class="mono" x="428" y="357">METEO.dat</text>
+    <rect x="392" y="394" width="24" height="32" rx="3" fill="#2c4a7a"/><text class="mono" x="428" y="417">WAVE.dat</text>
+    <g opacity="0.4">
+      <rect x="392" y="454" width="24" height="32" rx="3" fill="#2c4a7a"/><text class="mono" x="428" y="477">ADCP.dat</text>
+      <text class="s" x="560" y="477" font-style="italic">excluded</text>
+    </g>
+  </g>
+  <g fill="#2dce89">
+    <g class="ok1"><circle cx="640" cy="290" r="14"/><path d="M633 290 l5 5 l9 -10" stroke="#0c1a30" stroke-width="3" fill="none"/></g>
+    <g class="ok2"><circle cx="640" cy="350" r="14"/><path d="M633 350 l5 5 l9 -10" stroke="#0c1a30" stroke-width="3" fill="none"/></g>
+    <g class="ok3"><circle cx="640" cy="410" r="14"/><path d="M633 410 l5 5 l9 -10" stroke="#0c1a30" stroke-width="3" fill="none"/></g>
+  </g>
+
+  <path class="flow" d="M672 357 H702"/>
+
+  <!-- Result -->
+  <rect class="box" x="710" y="185" width="180" height="345" rx="14"/>
+  <g class="done">
+    <circle cx="790" cy="320" r="48" fill="#2dce89"/>
+    <path d="M768 320 l15 15 l27 -30" stroke="#0c1a30" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text class="t" x="800" y="402" text-anchor="middle">Day complete</text>
+  <g class="pending">
+    <rect x="724" y="430" width="152" height="42" rx="21" fill="#0f2140" stroke="#3a5a8c" stroke-width="2"/>
+    <text class="mono" x="800" y="457" text-anchor="middle" style="fill:#8fa3bf">2026-03-11</text>
+  </g>
+
+  <!-- ============ Pending ledger ============ -->
+  <rect class="panel" x="980" y="100" width="560" height="220" rx="20"/>
+  <text class="t" x="1012" y="148">Pending ledger</text>
+  <text class="mono muted" x="1012" y="178">completed_dates.csv</text>
+  <text class="s muted" x="1352" y="247" style="fill:#8fa3bf">not yet committed</text>
+  <rect x="1184" y="220" width="152" height="42" rx="21" fill="none" stroke="#2c4a7a" stroke-width="2" stroke-dasharray="6 6"/>
+  <path class="flow" d="M892 400 C 950 400, 950 241, 1180 241"/>
+
+  <!-- the travelling date chip: starts at the result, moves to the ledger, then into the commit -->
+  <g class="chip" opacity="0">
+    <rect x="724" y="430" width="152" height="42" rx="21" fill="#11cdef"/>
+    <text class="mono" x="800" y="457" text-anchor="middle" style="fill:#0c1a30" font-weight="700">2026-03-11</text>
+  </g>
+
+  <!-- ============ 2 · PROCESS ============ -->
+  <rect class="panel" x="60" y="600" width="860" height="300" rx="20"/>
+  <text class="h" x="92" y="650">2 · Process</text>
+  <text class="s muted" x="262" y="650">The daily batch runs on the pending day</text>
+  <rect class="box st1" x="92" y="690" width="230" height="110" rx="14"/>
+  <rect class="box st2" x="365" y="690" width="230" height="110" rx="14"/>
+  <rect class="box st3" x="638" y="690" width="230" height="110" rx="14"/>
+  <text class="t" x="207" y="752" text-anchor="middle">Post-processing</text>
+  <text class="t" x="480" y="752" text-anchor="middle">Patch database</text>
+  <text class="t" x="753" y="752" text-anchor="middle">Upload results</text>
+  <path class="flow" d="M324 745 H363"/><path class="flow" d="M597 745 H636"/>
+  <circle class="token" cx="207" cy="812" r="9" fill="#11cdef" opacity="0"/>
+  <text class="s" x="92" y="860" style="fill:#fbb140">If any step fails, nothing is committed and the day is retried on the next run.</text>
+
+  <path class="flow" d="M922 745 H978"/>
+  <path class="flow" d="M1260 322 V358"/>
+
+  <!-- ============ 3 · FINALIZE ============ -->
+  <rect class="panel" x="980" y="360" width="560" height="540" rx="20"/>
+  <text class="h" x="1012" y="410">3 · Finalize</text>
+  <text class="s muted" x="1012" y="440">Commit only after every step succeeds</text>
+  <text class="mono muted" x="1012" y="500">buoy_info.csv · completion_date</text>
+  <rect class="box valbox" x="1040" y="520" width="440" height="90" rx="14"/>
+  <text class="oldv mono" x="1260" y="577" text-anchor="middle" opacity="1" style="font-size:34px">2026-03-11</text>
+  <text class="newv mono" x="1260" y="577" text-anchor="middle" style="fill:#2dce89;font-size:34px">2026-03-12</text>
+  <g class="cleared" opacity="0">
+    <text class="s" x="1260" y="660" text-anchor="middle" style="fill:#2dce89">Committed · pending ledger cleared</text>
+  </g>
+  <g>
+    <rect x="1040" y="740" width="440" height="110" rx="14" fill="#0f2140" stroke="#24406b" stroke-width="2"/>
+    <text class="s" x="1072" y="785">File-locked for multiple machines</text>
+    <text class="s muted" x="1072" y="818">E01 · E28 · E35 … each keeps its own state</text>
+  </g>
+</svg>

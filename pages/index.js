@@ -1,45 +1,31 @@
-import dynamic from "next/dynamic";
-import PropTypes from "prop-types";
+import { useState } from 'react';
+import Header from '../components/Header';
+import Hero from '../components/Hero';
+import WhatIDo from '../components/WhatIDo';
+import Stack from '../components/Stack';
+import Work from '../components/Work';
+import Skills from '../components/Skills';
+import Personal from '../components/Personal';
+import Experience from '../components/Experience';
+import Contact from '../components/Contact';
+import Modal from '../components/Modal';
 
-const Navigation = dynamic(() => import("../components/Navigation"));
-const Greetings = dynamic(() => import("../containers/Greetings"));
-const Skills = dynamic(() => import("../containers/Skills"));
-const Education = dynamic(() => import("../containers/Education"));
-const Experience = dynamic(() => import("../containers/Experience"));
-const Projects = dynamic(() => import("../containers/Projects"));
-
-const GithubProfileCard = dynamic(() =>
-  import("../components/GithubProfileCard")
-);
-import { openSource } from "../portfolio";
-import SEO from "../components/SEO";
-
-export default function Home({ githubProfileData }) {
+export default function Home() {
+  const [media, setMedia] = useState(null); // { video, poster } or { image }
   return (
-    <div>
-      <SEO />
-      <Navigation />
-      <Greetings />
-      <Skills />
-      <Projects />
-      <Education />
-      <Experience />
-
-      <GithubProfileCard prof={githubProfileData} />
-    </div>
+    <>
+      <Header />
+      <main id="top">
+        <Hero />
+        <WhatIDo />
+        <Stack />
+        <Work onMedia={setMedia} />
+        <Skills />
+        <Personal />
+        <Experience />
+      </main>
+      <Contact />
+      <Modal item={media} onClose={() => setMedia(null)} />
+    </>
   );
-}
-
-Home.prototype = {
-  githubProfileData: PropTypes.object.isRequired,
-};
-
-export async function getStaticProps(_) {
-  const githubProfileData = await fetch(
-    `https://api.github.com/users/${openSource.githubUserName}`
-  ).then((res) => res.json());
-
-  return {
-    props: { githubProfileData },
-  };
 }

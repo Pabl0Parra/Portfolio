@@ -1,10 +1,12 @@
 export const greetings = {
   name: "Pablo Parra",
-  title: "Hi all, I'm Pablo",
+  title: "Hi, I'm Pablo",
+  role: "Full-Stack Developer",
   description:
-    "I'm a passionate Front End web developer with experience in JavaScript, TypeScript, ReactJS, NextJS, VueJS and React Native, eager to learn every day.",
+    "Over five years building data-intensive apps with React, Next.js and Python: real-time pipelines, dashboards, client portals and React Native mobile apps. AI-assisted development is part of my everyday workflow.",
   resumeLink:
-    "https://drive.google.com/file/d/1adkciFyWSBoYDnO51J8jfHSd94izi5eu/view?usp=share_link",
+    "https://drive.google.com/file/d/1K6GszpuSxLUAaNuwhwYHmkP4h4-kMgeD/view?usp=sharing",
+  email: "pparrita2001@gmail.com",
 };
 
 export const openSource = {
@@ -21,7 +23,7 @@ export const socialLinks = {
 export const skillsSection = {
   title: "What I do",
   subTitle:
-    "FRONTEND DEVELOPER WITH REACT, NEXTJS, VUE & REACT NATIVE FRAMEWORKS",
+    "FULL-STACK DEVELOPER: FROM DATA ACQUISITION AND APIS TO WEB AND MOBILE INTERFACES",
   data: [
     {
       title: "Front End Development",
@@ -34,6 +36,34 @@ export const skillsSection = {
       ],
       softwareSkills: [
         {
+          skillName: "Reactjs",
+          fontAwesomeClassname: "logos:react",
+        },
+        {
+          skillName: "Nextjs",
+          fontAwesomeClassname: "vscode-icons:file-type-light-next",
+        },
+        {
+          skillName: "TypeScript",
+          fontAwesomeClassname: "logos:typescript-icon",
+        },
+        {
+          skillName: "JavaScript",
+          fontAwesomeClassname: "logos:javascript",
+        },
+        {
+          skillName: "React Native",
+          fontAwesomeClassname: "tabler:brand-react-native",
+        },
+        {
+          skillName: "Redux",
+          fontAwesomeClassname: "logos:redux",
+        },
+        {
+          skillName: "Vue",
+          fontAwesomeClassname: "logos:vue",
+        },
+        {
           skillName: "HTML-5",
           fontAwesomeClassname: "vscode-icons:file-type-html",
         },
@@ -42,36 +72,8 @@ export const skillsSection = {
           fontAwesomeClassname: "vscode-icons:file-type-css",
         },
         {
-          skillName: "JavaScript",
-          fontAwesomeClassname: "logos:javascript",
-        },
-        {
-          skillName: "Reactjs",
-          fontAwesomeClassname: "vscode-icons:file-type-reactjs",
-        },
-        {
-          skillName: "Nextjs",
-          fontAwesomeClassname: "vscode-icons:file-type-light-next",
-        },
-        {
-          skillName: "Vue",
-          fontAwesomeClassname: "logos:vue",
-        },
-        {
           skillName: "Nuxtjs",
           fontAwesomeClassname: "logos:nuxt",
-        },
-        {
-          skillName: "React Native",
-          fontAwesomeClassname: "logos:react",
-        },
-        {
-          skillName: "Redux",
-          fontAwesomeClassname: "logos:redux",
-        },
-        {
-          skillName: "TypeScript",
-          fontAwesomeClassname: "logos:typescript",
         },
         {
           skillName: "NPM",
@@ -80,14 +82,27 @@ export const skillsSection = {
       ],
     },
     {
-      title: "Backend",
+      title: "Backend & Data",
       lottieAnimationFile: "/lottie/skills/cloudinfra.json",
       skills: [
-        "⚡ Experience working on cloud databases",
-        "⚡ Hosting and maintaining websites on virtual machine instances along with integration of databases",
-        "⚡ Building CI/CD pipelines for automated testing & deployment using Github Actions",
+        "⚡ Near-real-time data acquisition and processing pipelines",
+        "⚡ REST APIs and services with Node.js and Python",
+        "⚡ Relational databases (MySQL, PostgreSQL) and cloud backends",
+        "⚡ CI/CD pipelines for automated testing & deployment",
       ],
       softwareSkills: [
+        {
+          skillName: "Node.js",
+          fontAwesomeClassname: "logos:nodejs-icon",
+        },
+        {
+          skillName: "Python",
+          fontAwesomeClassname: "logos:python",
+        },
+        {
+          skillName: "MySQL",
+          fontAwesomeClassname: "logos:mysql-icon",
+        },
         {
           skillName: "Firebase",
           fontAwesomeClassname: "logos:firebase",
@@ -126,6 +141,31 @@ export const skillsSection = {
         },
       ],
     },
+    {
+      title: "AI-Native Workflow",
+      animation: "ai-loop",
+      skills: [
+        "⚡ AI coding agents as part of the daily engineering loop",
+        "⚡ Faster prototyping, testing and code review without lowering the quality bar",
+        "⚡ Prompt and context engineering for reliable results",
+      ],
+      softwareSkills: [
+        { skillName: "Claude Code", fontAwesomeClassname: "logos:claude-icon" },
+        { skillName: "Codex / OpenAI", fontAwesomeClassname: "logos:openai-icon" },
+        { skillName: "GitHub Copilot", fontAwesomeClassname: "logos:github-copilot" },
+        { skillName: "Cursor", fontAwesomeClassname: "simple-icons:cursor" },
+        { skillName: "Windsurf", fontAwesomeClassname: "simple-icons:windsurf" },
+        { skillName: "Gemini", fontAwesomeClassname: "simple-icons:googlegemini" },
+        { skillName: "Mistral", fontAwesomeClassname: "logos:mistral-ai-icon" },
+        { skillName: "DeepSeek", fontAwesomeClassname: "simple-icons:deepseek" },
+        { skillName: "Perplexity", fontAwesomeClassname: "simple-icons:perplexity" },
+        { skillName: "Hugging Face", fontAwesomeClassname: "logos:hugging-face-icon" },
+        { skillName: "LangChain", fontAwesomeClassname: "simple-icons:langchain" },
+        { skillName: "Ollama", fontAwesomeClassname: "logos:ollama" },
+        { skillName: "MCP", fontAwesomeClassname: "simple-icons:modelcontextprotocol" },
+        { skillName: "n8n", fontAwesomeClassname: "simple-icons:n8n" },
+      ],
+    },
   ],
 };
 export const SkillBars = [
@@ -147,11 +187,12 @@ export const SkillBars = [
   },
 ];
 
+// Timelines and order match the CV (Pablo-Parra-CV.pdf).
 export const educationInfo = [
   {
     schoolName: "Georgia Piedmont Technical College, Atlanta (USA)",
     subHeader: "Associate Degree in Computer Programming",
-    duration: "September 2001 - April 2003",
+    duration: "2000 – 2003",
     desc: "Developed programming & analytical skills.",
     grade: "Grade A",
     descBullets: [
@@ -160,21 +201,16 @@ export const educationInfo = [
     ],
   },
   {
-    schoolName: "IT Academy - Barcelona Activa",
-    subHeader: "Frontend React Developer",
-    duration: "January 2022 - August 2022",
-    desc: "Condensed, immersive education program in which I've learned React framework.",
-    grade: "Grade A",
-    descBullets: [
-      "Learnt correct use of ES6, CSS, React, React Hooks, Redux & Firebase",
-      "Mantain clean & organized projects",
-      "Correct deployment on Netlify, Heroku & Vercel ",
-    ],
+    schoolName: "Google",
+    subHeader: "Google IT Support Professional Certificate",
+    duration: "Dec 2021",
+    desc: "Professional certificate covering troubleshooting, networking, operating systems, system administration and IT security.",
+    descBullets: [],
   },
   {
     schoolName: "Ironhack",
     subHeader: "Frontend Vue Developer",
-    duration: "August 2022 - October 2022",
+    duration: "Oct 2020",
     desc: "A very condensed, immersive education program in which I've learned Vue framework.",
     grade: "Grade A",
     descBullets: [
@@ -183,39 +219,49 @@ export const educationInfo = [
       "Deploy those apps",
     ],
   },
+  {
+    schoolName: "IT Academy - Barcelona Activa",
+    subHeader: "Frontend React Developer",
+    duration: "Jul 2020",
+    desc: "Condensed, immersive education program in which I've learned React framework.",
+    grade: "Grade A",
+    descBullets: [
+      "Learnt correct use of ES6, CSS, React, React Hooks, Redux & Firebase",
+      "Mantain clean & organized projects",
+      "Correct deployment on Netlify, Heroku & Vercel ",
+    ],
+  },
 ];
 
 export const experience = [
   {
-    role: "Frontend Developer Junior",
-    company: "IT Academy - Barcelona Activa",
-    companylogo:
-      "https://res.cloudinary.com/dcwx2biey/image/upload/v1665988301/ItAcademy_oxyylj.jpg",
-    date: "Oct 2022 – Present",
-    desc: "I work as a frontend web developer for the IT Academy projects department, we are currently building a real state site for Barcelona Activa. Continous integration & deployment with Github Actions, bug tracking with Jira.",
+    role: "Full-Stack Developer",
+    company: "Eolos",
+    url: "https://www.eolos.com",
+    date: "2021 – Present",
+    desc: "Full-stack development of the data platform and internal tools behind a worldwide fleet of buoys.",
+    descBullets: [
+      "Monitoring of a fleet of 40 buoys deployed worldwide, with live dashboards for the operations team.",
+      "Data pipelines that acquire, process and deliver buoy data in near real time to internal scientists and clients.",
+      "Administrative client web portal where clients access and visualise their data.",
+      "Internal operations-documentation platform, backed by a database, replacing numerous spreadsheets.",
+      "Internal mobile app for reporting operations and incidents, with photos, from offshore.",
+    ],
   },
   {
     role: "Maitre'D",
-    company: "Hotel Oliva Balmes",
+    company: "Hotel Olivia Balmes",
     companylogo:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1665995215/olivia_tfqxuj.png",
-    date: "Jan 2018 – Nov 2021",
+    date: "2017 – 2021",
     desc: "I worked as F&B Manager at a 4*S in downtown Barcelona. My duties included managing the department staff, organizing every event & the different outlets, such as the restaurant, the pool bar & room service.",
-  },
-  {
-    role: "Maitre'D",
-    company: "Gran Hotel La Florida 5*S",
-    companylogo:
-      "https://res.cloudinary.com/dcwx2biey/image/upload/v1665995879/floridaHotel_xbyldx.png",
-    date: "Jan 2017 - Jan 2018",
-    desc: "Worked as F&B manager at a 5*S hotel in Barcelona. Duties included organizing the different outlets, managing the staff & resolve any issue arose during the service.",
   },
   {
     role: "Conference Banqueting Supervisor",
     company: "Hilton Hotels & Resorts",
     companylogo:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1665996103/hilton_vrljfk.png",
-    date: "Jan 2013 - Nov 2016",
+    date: "2013 – 2016",
     desc: "Worked as a banqueting supervisor, my duties included organizing every event & meeting at one of the busiest conference hotels in Barcelona.",
   },
   {
@@ -223,7 +269,7 @@ export const experience = [
     company: "Seabourn Cruise Line",
     companylogo:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1665996549/seabourn_avr6wx.jpg",
-    date: "Jan 2013 - Nov 2016",
+    date: "2011 – 2013",
     desc: "Worked as bar manager for one of the best cruise ships in the world. My duties included managing all the bar outlets as well as the staff and dealing with any issue during the service",
   },
   {
@@ -231,8 +277,123 @@ export const experience = [
     company: "Haven Lounge",
     companylogo:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1665996734/haven_wpo1qf.jpg",
-    date: "May 2008 - Dec 2010",
+    date: "2008 – 2010",
     desc: "Worked as bar manager at a exclusive bar lounge in Miami Beach, my duties included ordering and receiving of stock, managing the staff & schedules, as well as overseeing the normal functioning of the business",
+  },
+];
+
+// Described at a high level only: no code, screenshots,
+// client names or internal URLs. Stacks to be confirmed from Gitea.
+export const professionalProjects = [
+  {
+    name: "GOps",
+    featured: true,
+    desc: "Operations platform for a floating LiDAR buoy fleet that replaced a sprawl of spreadsheets: how each unit should be configured, and what was actually installed.",
+    highlights: [
+      "Versioned Config Books per project",
+      "As Built records of every component, operation by operation",
+      "Side-by-side comparison with the previous operation",
+      "Serial-number traceability and role-based access",
+    ],
+    video: {
+      src: "/video/gops.mp4",
+      poster: "/video/gops-poster.jpg",
+    },
+    images: [
+      { label: "Sign-in", src: "/img/projects/gops-login.jpg" },
+    ],
+    stack: ["React", "TypeScript", "Vite", "MUI", "TanStack Query", "Zustand", "React Router", "Python", "Flask", "MySQL"],
+  },
+  {
+    name: "Sailors App",
+    featured: true,
+    link: "https://rt.eolosconnect.com/",
+    desc: "Public web app where sailors check live sea and weather conditions from offshore buoys, on a map or as charts of the recent history.",
+    highlights: [
+      "Live buoy readings on a satellite map",
+      "Interactive wave and wind charts",
+      "Light and dark themes, localised interface",
+      "Responsive, with separate map and data views on mobile",
+    ],
+    video: {
+      src: "/video/sailors-app.mp4",
+      poster: "/video/sailors-app-poster.jpg",
+    },
+    images: [
+      { label: "Data", src: "/img/projects/sailors-app-data.jpg" },
+      { label: "Charts", src: "/img/projects/sailors-app-charts.jpg" },
+      { label: "Dark mode", src: "/img/projects/sailors-app-dark.jpg" },
+    ],
+    stack: ["React", "Google Maps API", "ApexCharts", "Axios"],
+  },
+  {
+    name: "USV Poniente Dashboard",
+    featured: true,
+    desc: "Near-real-time dashboard for an uncrewed surface vessel carrying a floating LiDAR, fed by a ROS 2 backend on board.",
+    highlights: [
+      "LiDAR wind speeds by height, drawn as a cone",
+      "Wave and navigation charts",
+      "Status lights for vessel, LiDAR and drone",
+      "ROS 2 sensor nodes, mission state machine and Flask API",
+    ],
+    images: [
+      { label: "Dashboard", src: "/img/projects/usv-dashboard.jpg", aspect: "1920 / 988" },
+    ],
+    stack: ["React", "Vite", "Tailwind", "Chart.js", "Redux Toolkit", "ROS 2", "Python", "Flask"],
+  },
+  {
+    name: "DayGate · Buoy Data Readiness Engine",
+    featured: true,
+    desc: "Detects when a buoy's day of data is complete and commits it only after processing succeeds, making data ready 7 to 8 hours sooner. Failed runs retry automatically.",
+    highlights: [
+      "Time gate plus per-sensor completeness check",
+      "Two-phase commit: nothing is marked done until processing succeeds",
+      "Robust to clock drift and half-written files",
+      "Multi-machine safe, covered by 106 tests",
+    ],
+    images: [
+      { label: "How it works", src: "/img/projects/daygate-diagram.svg" },
+    ],
+    stack: ["Python", "pytest", "Windows batch", "CSV state"],
+  },
+  {
+    name: "Acceptance Test",
+    featured: true,
+    desc: "Desktop app that signs off each floating LiDAR buoy: it checks every subsystem's data against acceptance limits and produces a signed PDF report.",
+    highlights: [
+      "Factory, port and site tests (FAT, PAT, SAT) in one tool",
+      "Colour-coded checks for every sensor and the power system",
+      "Position and heading cross-checks",
+      "One-click signed PDF report",
+    ],
+    video: {
+      src: "/video/eat.mp4",
+      poster: "/video/eat-poster.jpg",
+    },
+    images: [
+      { label: "Energy", src: "/img/projects/eat-energy.jpg" },
+    ],
+    stack: ["Python", "PyQt5", "pandas", "ReportLab", "pyproj", "PyInstaller"],
+  },
+  {
+    name: "Buoy Fleet Monitoring",
+    desc: "Monitoring of a fleet of 40 buoys deployed worldwide. Live dashboards give the operations team visibility of every unit's status and data flow.",
+    stack: [],
+  },
+  {
+    name: "Near-Real-Time Data Pipeline",
+    desc: "Acquires buoy data from around the world, processes it in near real time and delivers it to internal scientists and to clients.",
+    stack: [],
+  },
+  {
+    name: "Client Data Portal",
+    desc: "Administrative web portal where clients access, explore and visualise the data collected by their buoys.",
+    stack: [],
+  },
+  {
+    name: "Offshore Reporting App",
+    desc: "Internal mobile app used offshore to report operations and incidents, with photo capture.",
+    stack: [],
   },
 ];
 
@@ -330,14 +491,15 @@ export const projects = [
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1666082309/circle_rjmhqc.png",
     desc: "A clone of a static website with pure CSS & HTML5",
     github:
-      "https://github.com/https://github.com/Pabl0Parra/Circle-Marketing-Site/Django-ecommerce",
+      "https://github.com/Pabl0Parra/Circle-Marketing-Site",
     link: "https://mycircle-agency.netlify.app/",
   },
 ];
 
 export const seoData = {
   title: "Pablo Parra",
-  description: "A passionate Frontend Web Developer.",
+  description:
+    "Pablo Parra, Full-Stack Developer in Barcelona. Data platforms, dashboards and web and mobile apps, with an AI-native workflow.",
   author: "Pablo Parra",
   image:
     "https://res.cloudinary.com/dcwx2biey/image/upload/v1666023390/github-pic_wgnovp.jpg",
@@ -350,6 +512,8 @@ export const seoData = {
     "Pablo Portfolio ",
     "Pablo Parra Portfolio",
     "porfolio",
+    "full-stack developer",
+    "fullstack",
     "frontend developer",
     "frontend",
     "developer",
