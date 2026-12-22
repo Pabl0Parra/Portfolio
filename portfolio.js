@@ -399,6 +399,13 @@ export const professionalProjects = [
 
 export const projects = [
   {
+    name: "RawCut",
+    image: "/img/projects/rawcut.jpg",
+    desc: "Movie and TV recommendation app for iOS and Android: discover titles through TMDb, keep favourites and a watchlist, and send friends recommendations they can rate and discuss in real time. Made with React Native, Expo, TypeScript, Supabase & Zustand.",
+    github: "https://github.com/Pabl0Parra/RawCut",
+    link: "https://pabl0parra.github.io/RawCut/",
+  },
+  {
     name: "JobMatch",
     image:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1677687347/login_ccir9u.jpg",
