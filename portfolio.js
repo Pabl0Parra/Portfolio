@@ -443,6 +443,12 @@ export const projects = [
     link: "https://unrivaled-douhua-f49889.netlify.app/",
   },
   {
+    name: "En Ascuas",
+    image: "/img/projects/en-ascuas.jpg",
+    desc: "Invoicing app for a small forge: branded PDF invoices and quotes, saved clients and a document history, all offline. Made with React Native, Expo, TypeScript & Zustand.",
+    github: "https://github.com/Pabl0Parra/en-ascuas-facturas",
+  },
+  {
     name: "JobMatch",
     image:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1677687347/login_ccir9u.jpg",
@@ -472,7 +478,6 @@ export const projects = [
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1667902197/dndtodo_efl2lh.png",
     desc: "Drag-and-drop todos, made with React, Zustand, UUID & react-beautiful-dnd.",
     github: "https://github.com/Pabl0Parra/Drag-and-drop-ToDo-App-ReactJs",
-    link: "https://tododragdrop.vercel.app/",
   },
   {
     name: "KingsLeague with Midudev",
@@ -480,7 +485,6 @@ export const projects = [
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1673346090/kings-league_lgguww.png",
     desc: "An improved open source version of the KingsLeague official site. This project became global trend in Github with more than 1.3k stars in less than 3 days. Made with Astro, Tailwind, NodeJs, Hono, Cloudfare Workers, Cherry & Vitest.",
     github: "https://github.com/Pabl0Parra/kings-league-project/",
-    link: "https://kingsleague.dev/",
   },
   {
     name: "AdCast landing page",
@@ -489,14 +493,6 @@ export const projects = [
     desc: "Landing page made in Framer Motion for an ads-cast product that I'm working on",
     github: "https://github.com/Pabl0Parra/ADScast",
     link: "https://adscast.framer.website/",
-  },
-  {
-    name: "Text-to-speech",
-    image:
-      "https://res.cloudinary.com/dcwx2biey/image/upload/v1667472833/readyourtext_a2mmca.png",
-    desc: "Where the highlighted text speaks, made with React & Web Speech API",
-    github: "https://github.com/Pabl0Parra/TEXT-TO-SPEECH",
-    link: "https://readyourtext.vercel.app/",
   },
   {
     name: "Budget App",
