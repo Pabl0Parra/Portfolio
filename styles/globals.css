@@ -271,9 +271,25 @@ section, footer { scroll-margin-top: var(--hdr); }
    Personal projects gallery
 ------------------------------------------------------------------- */
 .personal { padding: clamp(4rem, 8vw, 6rem) var(--pad) clamp(5rem, 10vw, 7rem); background: linear-gradient(180deg, #fff, #f6f7fb); }
-.gallery { margin: clamp(3rem, 6vw, 4rem) auto 0; max-width: 1242px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10.8px; }
-.shot { position: relative; border-radius: 16.2px; overflow: hidden; background: var(--night); min-height: 288px; isolation: isolate; }
-.shot--wide { grid-column: span 2; }
+/* two-row reel, same width as the old gallery; rows loop like the hero strip */
+.reel { margin: clamp(3rem, 6vw, 4rem) auto 0; max-width: 1242px; display: grid; gap: 10.8px; }
+.reel__row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.reel__track { display: flex; gap: 10.8px; width: max-content; padding-right: 10.8px; animation: slide var(--dur, 60s) linear infinite; }
+.reel__row--rev .reel__track { animation-direction: reverse; }
+.reel__row:hover .reel__track, .reel__row:focus-within .reel__track { animation-play-state: paused; }
+.shot {
+  --sw: clamp(250px, 26vw, 320px);
+  position: relative; flex: 0 0 auto; width: var(--sw); height: 270px;
+  border-radius: 16.2px; overflow: hidden; background: var(--night); isolation: isolate;
+  transition: width 0.6s var(--ease);
+}
+@media (hover: hover) {
+  .shot:hover, .shot:focus-within { width: calc(var(--sw) * 1.55); }
+}
 .shot__img { position: absolute; inset: 0; }
 .shot__img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.9s var(--ease), filter 0.5s ease; }
 .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(21, 24, 42, 0.6) 60%, rgba(21, 24, 42, 0.96) 100%); z-index: 0; transition: opacity 0.4s ease; }
@@ -394,7 +410,6 @@ section, footer { scroll-margin-top: var(--hdr); }
   .do__panel { min-height: 0; padding: 2.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
   .do__title { font-size: 2rem; color: var(--lilac); }
   .case { grid-template-columns: 1fr; min-height: 0; }
-  .gallery { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 767.98px) {
   :root { --hdr: 61.2px; }
@@ -405,9 +420,7 @@ section, footer { scroll-margin-top: var(--hdr); }
   .minis { grid-template-columns: 1fr; }
   .mini { padding: 1.25rem; gap: 1rem; }
   .mini__icon { width: 54px; height: 54px; }
-  .gallery { grid-template-columns: 1fr; }
-  .shot--wide { grid-column: auto; }
-  .shot { min-height: 234px; }
+  .shot { --sw: 78vw; height: 300px; }
   .shot__desc { max-height: none; opacity: 1; }
   .acc__head { grid-template-columns: 1fr 18px; }
   .acc__date { grid-column: 1; grid-row: 2; margin-top: -1rem; }
@@ -422,7 +435,8 @@ section, footer { scroll-margin-top: var(--hdr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tiles__track, .marquee__track, .cta__spark { animation: none; }
+  .tiles__track, .marquee__track, .reel__track, .cta__spark { animation: none; }
+  .reel__row { overflow-x: auto; }
   .meteor { display: none; }
   .tiles { overflow-x: auto; }
   .marquee { overflow-x: auto; }
