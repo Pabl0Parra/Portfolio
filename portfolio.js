@@ -503,14 +503,6 @@ export const projects = [
     link: "https://budgetapp-mu.vercel.app/BudgetApp?webSite=true&seo=true&google=false&pages=4&languages=1&budgetName=Mustang&userName=Pablo",
   },
   {
-    name: "Whale Done App",
-    image:
-      "https://res.cloudinary.com/dcwx2biey/image/upload/v1666030458/TODO_v00fet.png",
-    desc: "Keep all your task under one place, a ToDo app with Vue, Pinia, Supabase & Tailwind",
-    github: "https://github.com/Pabl0Parra/ToDo-App-Vue3-Pinia-Supabase",
-    link: "https://2-do.vercel.app/",
-  },
-  {
     name: "Ferrari mockup Shop",
     image:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1666815965/ferrariApp_ecb4ys.png",
