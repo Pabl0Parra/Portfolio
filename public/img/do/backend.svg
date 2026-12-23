@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Data sources flowing through a processing node into a database and out to a live chart">
+  <style>
+    .flow { fill: none; stroke: #4fd8ff; stroke-width: 3; stroke-dasharray: 8 12; animation: flow 1.2s linear infinite; }
+    .flow2 { stroke: #a99bff; }
+    @keyframes flow { to { stroke-dashoffset: -40; } }
+    .spin { transform-origin: 400px 225px; animation: spin 14s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pulse { transform-origin: 400px 225px; animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.08); opacity: .55; } }
+    .line { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 6s ease-in-out infinite; }
+    @keyframes draw { 0% { stroke-dashoffset: 420; } 45%, 100% { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .line { stroke-dashoffset: 0; } }
+    text { font-family: "Segoe UI", Inter, Arial, sans-serif; fill: #e6eaf6; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2a44"/><stop offset="1" stop-color="#121829"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".45"><stop offset="0" stop-color="#4fd8ff" stop-opacity=".28"/><stop offset="1" stop-color="#4fd8ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e7bff"/><stop offset="1" stop-color="#4fd8ff"/></linearGradient>
+    <linearGradient id="db" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3d66"/><stop offset="1" stop-color="#1f2947"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#05070f" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g fill="#fff" opacity=".07"><circle cx="80" cy="60" r="2"/><circle cx="220" cy="400" r="2"/><circle cx="600" cy="50" r="2"/><circle cx="740" cy="390" r="2"/><circle cx="360" cy="420" r="2"/></g>
+
+  <!-- sources -->
+  <g filter="url(#sh)">
+    <rect x="40" y="70" width="150" height="62" rx="14" fill="#232f52" stroke="#3a4a78"/><text x="115" y="108" text-anchor="middle" font-size="18" font-weight="600">Sensors</text>
+    <rect x="40" y="194" width="150" height="62" rx="14" fill="#232f52" stroke="#3a4a78"/><text x="115" y="232" text-anchor="middle" font-size="18" font-weight="600">REST APIs</text>
+    <rect x="40" y="318" width="150" height="62" rx="14" fill="#232f52" stroke="#3a4a78"/><text x="115" y="356" text-anchor="middle" font-size="18" font-weight="600">Files</text>
+  </g>
+  <path class="flow" d="M192 101 C 280 101, 290 200, 338 215"/>
+  <path class="flow" d="M192 225 H 336"/>
+  <path class="flow" d="M192 349 C 280 349, 290 250, 338 235"/>
+
+  <!-- processing core -->
+  <circle class="pulse" cx="400" cy="225" r="78" fill="none" stroke="#4fd8ff" stroke-opacity=".35" stroke-width="2"/>
+  <g class="spin" fill="none" stroke="#a99bff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="14 10"><circle cx="400" cy="225" r="64"/></g>
+  <circle cx="400" cy="225" r="50" fill="url(#core)" filter="url(#sh)"/>
+  <path d="M378 225 h44 M400 203 v44" stroke="#fff" stroke-width="0" />
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M380 238 l14 -26 l12 18 l14 -14"/></g>
+
+  <path class="flow flow2" d="M464 205 C 520 190, 520 120, 560 120"/>
+  <path class="flow flow2" d="M464 245 C 520 260, 520 330, 560 330"/>
+
+  <!-- database -->
+  <g filter="url(#sh)">
+    <path d="M560 290 v70 a60 18 0 0 0 120 0 v-70" fill="url(#db)" stroke="#3a4a78"/>
+    <path d="M560 315 a60 18 0 0 0 120 0 M560 340 a60 18 0 0 0 120 0" fill="none" stroke="#3a4a78"/>
+    <ellipse cx="620" cy="290" rx="60" ry="18" fill="#34437a" stroke="#4fd8ff" stroke-opacity=".6"/>
+  </g>
+  <text x="620" y="412" text-anchor="middle" font-size="16" fill="#9aa8cc">MySQL · PostgreSQL</text>
+
+  <!-- live chart -->
+  <g filter="url(#sh)">
+    <rect x="560" y="50" width="200" height="140" rx="14" fill="#f6f7fb"/>
+    <text x="578" y="78" font-size="14" font-weight="700" style="fill:#15172a">Live</text>
+    <circle cx="616" cy="73" r="5" fill="#4cd08a"/>
+    <g stroke="#e4e7f0"><path d="M578 110 H742 M578 140 H742 M578 170 H742"/></g>
+    <path class="line" d="M578 160 L604 140 L626 150 L650 112 L674 124 L700 96 L742 104" fill="none" stroke="#8e7bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

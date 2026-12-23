@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="An AI agent cycling through plan, code, test and review, beside a terminal with a prompt and a code diff">
+  <style>
+    .orbit { transform-origin: 250px 225px; animation: orbit 8s linear infinite; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    .glowc { transform-origin: 250px 225px; animation: breathe 3s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(1.06); } }
+    .type { animation: type 8s steps(1) infinite; }
+    .t1 { animation-name: t1; } .t2 { animation-name: t2; } .t3 { animation-name: t3; } .t4 { animation-name: t4; }
+    @keyframes t1 { 0%, 8% { opacity: 0; } 10%, 100% { opacity: 1; } }
+    @keyframes t2 { 0%, 22% { opacity: 0; } 24%, 100% { opacity: 1; } }
+    @keyframes t3 { 0%, 34% { opacity: 0; } 36%, 100% { opacity: 1; } }
+    @keyframes t4 { 0%, 46% { opacity: 0; } 48%, 100% { opacity: 1; } }
+    .caret { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    text { font-family: "Segoe UI", Inter, Arial, sans-serif; fill: #e6eaf6; }
+    .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 16px; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#262150"/><stop offset="1" stop-color="#13162b"/></linearGradient>
+    <radialGradient id="glow" cx=".31" cy=".5" r=".42"><stop offset="0" stop-color="#8e7bff" stop-opacity=".45"/><stop offset="1" stop-color="#8e7bff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8d0ff"/><stop offset=".45" stop-color="#8e7bff"/><stop offset="1" stop-color="#4b37c9"/></radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#05070f" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+
+  <!-- the agent loop -->
+  <circle cx="250" cy="225" r="138" fill="none" stroke="#a99bff" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="250" cy="225" r="138" fill="none" stroke="#a99bff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 10"/>
+  <g class="orbit"><circle cx="250" cy="87" r="9" fill="#4fd8ff"/><circle cx="250" cy="87" r="18" fill="#4fd8ff" opacity=".25"/></g>
+  <circle class="glowc" cx="250" cy="225" r="70" fill="#8e7bff" opacity=".25"/>
+  <circle cx="250" cy="225" r="56" fill="url(#core)" filter="url(#sh)"/>
+  <path d="M250 196 l7 20 l20 7 l-20 7 l-7 20 l-7 -20 l-20 -7 l20 -7 Z" fill="#fff"/>
+
+  <g filter="url(#sh)" font-size="17" font-weight="700">
+    <rect x="200" y="62" width="100" height="40" rx="20" fill="#1c1f3d" stroke="#a99bff"/><text x="250" y="88" text-anchor="middle">Plan</text>
+    <rect x="338" y="205" width="100" height="40" rx="20" fill="#1c1f3d" stroke="#a99bff"/><text x="388" y="231" text-anchor="middle">Code</text>
+    <rect x="200" y="348" width="100" height="40" rx="20" fill="#1c1f3d" stroke="#a99bff"/><text x="250" y="374" text-anchor="middle">Test</text>
+    <rect x="62" y="205" width="100" height="40" rx="20" fill="#1c1f3d" stroke="#a99bff"/><text x="112" y="231" text-anchor="middle">Review</text>
+  </g>
+
+  <!-- terminal -->
+  <g filter="url(#sh)">
+    <rect x="470" y="70" width="300" height="310" rx="14" fill="#0d0f1c" stroke="#2c3157"/>
+    <rect x="470" y="70" width="300" height="34" rx="14" fill="#171a30"/><rect x="470" y="90" width="300" height="14" fill="#171a30"/>
+    <circle cx="490" cy="87" r="5.5" fill="#ff6b6b"/><circle cx="508" cy="87" r="5.5" fill="#ffc048"/><circle cx="526" cy="87" r="5.5" fill="#4cd08a"/>
+  </g>
+  <text class="mono" x="490" y="138" style="fill:#a99bff">&gt; refactor export, add tests</text>
+  <g class="type t1"><text class="mono" x="490" y="174" style="fill:#8a93b8">planning 3 steps…</text></g>
+  <g class="type t2"><rect x="482" y="188" width="276" height="26" rx="4" fill="#3a1d2b"/><text class="mono" x="490" y="206" style="fill:#ff8c9b">- save(files)</text></g>
+  <g class="type t3"><rect x="482" y="218" width="276" height="26" rx="4" fill="#163a2c"/><text class="mono" x="490" y="236" style="fill:#7ee2a8">+ await exportAll(files)</text></g>
+  <g class="type t4">
+    <text class="mono" x="490" y="282" style="fill:#7ee2a8">✓ 42 tests passed</text>
+    <text class="mono" x="490" y="312" style="fill:#8a93b8">ready for review</text>
+  </g>
+  <rect class="caret" x="490" y="334" width="10" height="18" fill="#a99bff"/>
+</svg>

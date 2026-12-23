@@ -29,10 +29,9 @@ export const skillsSection = {
       title: "Front End Development",
       lottieAnimationFile: "/lottie/skills/frontendLottie.json",
       skills: [
-        "⚡ Building responsive Single-Page-Apps (SPA's) & PWA in React.js",
-        "⚡ Building responsive static websites using Next.js",
-        "⚡ Building responsive Single-Page-Apps (SPA's) & PWA in Vue.js",
-        "⚡ Building apps for mobile devices using React Native",
+        "⚡ React and Next.js web apps and PWAs",
+        "⚡ Vue single-page apps",
+        "⚡ React Native mobile apps",
       ],
       softwareSkills: [
         {
@@ -85,10 +84,10 @@ export const skillsSection = {
       title: "Backend & Data",
       lottieAnimationFile: "/lottie/skills/cloudinfra.json",
       skills: [
-        "⚡ Near-real-time data acquisition and processing pipelines",
-        "⚡ REST APIs and services with Node.js and Python",
-        "⚡ Relational databases (MySQL, PostgreSQL) and cloud backends",
-        "⚡ CI/CD pipelines for automated testing & deployment",
+        "⚡ Near-real-time data pipelines",
+        "⚡ REST APIs in Node.js and Python",
+        "⚡ MySQL, PostgreSQL and cloud backends",
+        "⚡ CI/CD with automated tests",
       ],
       softwareSkills: [
         {
@@ -145,9 +144,9 @@ export const skillsSection = {
       title: "AI-Native Workflow",
       animation: "ai-loop",
       skills: [
-        "⚡ AI coding agents as part of the daily engineering loop",
-        "⚡ Faster prototyping, testing and code review without lowering the quality bar",
-        "⚡ Prompt and context engineering for reliable results",
+        "⚡ AI coding agents in my daily loop",
+        "⚡ Faster prototypes and reviews, same quality bar",
+        "⚡ Prompt and context engineering",
       ],
       softwareSkills: [
         { skillName: "Claude Code", fontAwesomeClassname: "logos:claude-icon" },

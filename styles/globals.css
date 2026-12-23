@@ -180,6 +180,10 @@ section, footer { scroll-margin-top: var(--hdr); }
 .do__panels { perspective: 1080px; }
 .do__panel { min-height: 75vh; display: flex; flex-direction: column; justify-content: center; padding: 2rem 0; transform-origin: 50% 100%; }
 .do__title { font-family: var(--font-display), serif; font-weight: 400; font-size: 1.5rem; color: #fff; }
+.do__art {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 1.25rem;
+  border-radius: 16px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+}
 .do__points { margin-top: 1.25rem; display: grid; gap: 0.75rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
 .do__points li { padding-left: 1.4rem; position: relative; }
 .do__points li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6.3px; height: 6.3px; border-radius: 50%; background: var(--lilac); }

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="A browser window with a responsive layout and a phone beside it, with floating component tags">
+  <style>
+    .chip { animation: bob 5s ease-in-out infinite; }
+    .chip2 { animation-delay: -1.6s; } .chip3 { animation-delay: -3.2s; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+    .caret { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .grow { transform-origin: 0 0; animation: grow 6s ease-in-out infinite; }
+    @keyframes grow { 0%, 100% { transform: scaleX(.55); } 50% { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    text { font-family: "Segoe UI", Inter, Arial, sans-serif; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232b4a"/><stop offset="1" stop-color="#151a2e"/></linearGradient>
+    <radialGradient id="glow" cx=".75" cy=".2" r=".6"><stop offset="0" stop-color="#a99bff" stop-opacity=".35"/><stop offset="1" stop-color="#a99bff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e7bff"/><stop offset="1" stop-color="#4fd8ff"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#05070f" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g opacity=".08" stroke="#fff"><path d="M0 90H800M0 180H800M0 270H800M0 360H800M160 0V450M320 0V450M480 0V450M640 0V450"/></g>
+
+  <!-- browser -->
+  <g filter="url(#sh)">
+    <rect x="70" y="70" width="470" height="320" rx="16" fill="#f6f7fb"/>
+    <rect x="70" y="70" width="470" height="38" rx="16" fill="#e4e7f0"/><rect x="70" y="92" width="470" height="16" fill="#e4e7f0"/>
+    <circle cx="94" cy="89" r="6" fill="#ff6b6b"/><circle cx="114" cy="89" r="6" fill="#ffc048"/><circle cx="134" cy="89" r="6" fill="#4cd08a"/>
+    <rect x="166" y="80" width="240" height="18" rx="9" fill="#fff"/>
+    <!-- hero block -->
+    <rect x="92" y="126" width="426" height="110" rx="12" fill="url(#hero)"/>
+    <rect x="114" y="150" width="190" height="16" rx="8" fill="#fff" opacity=".95"/>
+    <rect class="grow" x="114" y="176" width="150" height="10" rx="5" fill="#fff" opacity=".7"/>
+    <rect x="114" y="200" width="84" height="22" rx="11" fill="#15172a"/>
+    <!-- cards -->
+    <g fill="#fff" stroke="#e1e4ee">
+      <rect x="92" y="252" width="132" height="116" rx="10"/><rect x="239" y="252" width="132" height="116" rx="10"/><rect x="386" y="252" width="132" height="116" rx="10"/>
+    </g>
+    <rect x="104" y="264" width="108" height="52" rx="7" fill="#e8e4ff"/><rect x="251" y="264" width="108" height="52" rx="7" fill="#dff6ff"/><rect x="398" y="264" width="108" height="52" rx="7" fill="#ffe9d6"/>
+    <g fill="#c9cede"><rect x="104" y="328" width="86" height="8" rx="4"/><rect x="104" y="344" width="60" height="8" rx="4"/><rect x="251" y="328" width="86" height="8" rx="4"/><rect x="251" y="344" width="60" height="8" rx="4"/><rect x="398" y="328" width="86" height="8" rx="4"/><rect x="398" y="344" width="60" height="8" rx="4"/></g>
+  </g>
+
+  <!-- phone -->
+  <g filter="url(#sh)">
+    <rect x="560" y="110" width="160" height="300" rx="28" fill="#0d0f1a"/>
+    <rect x="570" y="122" width="140" height="276" rx="20" fill="#f6f7fb"/>
+    <rect x="618" y="128" width="44" height="8" rx="4" fill="#0d0f1a"/>
+    <rect x="580" y="148" width="120" height="70" rx="10" fill="url(#hero)"/>
+    <rect x="590" y="166" width="70" height="9" rx="4.5" fill="#fff"/>
+    <g fill="#fff" stroke="#e1e4ee"><rect x="580" y="228" width="120" height="48" rx="9"/><rect x="580" y="284" width="120" height="48" rx="9"/><rect x="580" y="340" width="120" height="48" rx="9"/></g>
+    <g fill="#c9cede"><rect x="590" y="242" width="70" height="7" rx="3.5"/><rect x="590" y="256" width="44" height="7" rx="3.5"/><rect x="590" y="298" width="70" height="7" rx="3.5"/><rect x="590" y="312" width="44" height="7" rx="3.5"/><rect x="590" y="354" width="70" height="7" rx="3.5"/><rect x="590" y="368" width="44" height="7" rx="3.5"/></g>
+  </g>
+
+  <!-- floating component tags -->
+  <g class="chip"><rect x="440" y="40" width="150" height="40" rx="12" fill="#1b2140" stroke="#a99bff" stroke-opacity=".6"/><text x="515" y="66" text-anchor="middle" font-size="17" fill="#c8bfff" font-family="Consolas, monospace">&lt;Card /&gt;</text></g>
+  <g class="chip chip2"><rect x="24" y="300" width="138" height="40" rx="12" fill="#1b2140" stroke="#4fd8ff" stroke-opacity=".6"/><text x="93" y="326" text-anchor="middle" font-size="17" fill="#9be9ff" font-family="Consolas, monospace">useState()</text></g>
+  <g class="chip chip3"><rect x="640" y="40" width="130" height="40" rx="12" fill="#1b2140" stroke="#a99bff" stroke-opacity=".6"/><text x="705" y="66" text-anchor="middle" font-size="17" fill="#c8bfff" font-family="Consolas, monospace">flex · grid</text></g>
+  <rect class="caret" x="306" y="150" width="3" height="16" fill="#15172a"/>
+</svg>

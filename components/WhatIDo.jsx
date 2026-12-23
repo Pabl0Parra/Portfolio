@@ -4,6 +4,8 @@ import { skillsSection } from '../portfolio';
 
 const ease = [0.22, 1, 0.36, 1];
 const clean = (s) => s.replace(/^⚡\s*/, '');
+// one illustration per area, drawn for this section (not project screenshots, to avoid repeats)
+const art = ['/img/do/frontend.svg', '/img/do/backend.svg', '/img/do/ai.svg'];
 // the data subtitle is stored in capitals; show it in sentence case
 const sentence = (s) => (s.charAt(0) + s.slice(1).toLowerCase()).replace(/\bapis\b/, 'APIs');
 
@@ -51,6 +53,7 @@ export default function WhatIDo() {
               transition={{ duration: 0.9, ease }}
             >
               <h3 className="do__title">{it.title}</h3>
+              <img className="do__art" src={art[i % art.length]} alt="" width="800" height="450" loading="lazy" />
               <ul className="do__points">
                 {it.skills.map((s) => <li key={s}>{clean(s)}</li>)}
               </ul>
