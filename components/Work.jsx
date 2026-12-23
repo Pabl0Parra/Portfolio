@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { professionalProjects } from '../portfolio';
 
@@ -27,8 +27,28 @@ const Card = ({ p, i, n, progress, onMedia }) => {
   // as later cards slide over, earlier ones settle back a little
   const scale = useTransform(progress, [i / n, 1], [1, 1 - (n - i - 1) * 0.04]);
   const img = p.images?.[0];
+  const slot = useRef(null);
+
+  // Sticky offset: near the header when the card fits the screen; when it is taller
+  // (phones), stick only once its bottom edge reaches the bottom of the screen, so the
+  // whole card can be read before the next one slides over it.
+  useEffect(() => {
+    const el = slot.current;
+    const card = el.firstElementChild;
+    const place = () => {
+      const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0;
+      const fitTop = hdr + 16 + i * 16;
+      el.style.top = `${Math.min(fitTop, window.innerHeight - card.offsetHeight - 12)}px`;
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(card);
+    window.addEventListener('resize', place);
+    return () => { ro.disconnect(); window.removeEventListener('resize', place); };
+  }, [i]);
+
   return (
-    <div className="case__slot" style={{ '--i': i }}>
+    <div className="case__slot" style={{ '--i': i }} ref={slot}>
       <motion.article className="case" style={{ scale }}>
         <div className="case__media">
           {p.video ? (

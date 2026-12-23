@@ -438,6 +438,13 @@ export const projects = [
     github: "https://github.com/Pabl0Parra/ImageScout",
   },
   {
+    name: "inVoice",
+    image: "/img/projects/invoice.jpg",
+    desc: "Invoice generator you fill in by voice, with a live preview and one-click PDF in English or Spanish. Made with React 19, TypeScript & react-pdf.",
+    github: "https://github.com/Pabl0Parra/inVoice",
+    link: "https://unrivaled-douhua-f49889.netlify.app/",
+  },
+  {
     name: "JobMatch",
     image:
       "https://res.cloudinary.com/dcwx2biey/image/upload/v1677687347/login_ccir9u.jpg",

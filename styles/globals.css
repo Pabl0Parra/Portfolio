@@ -370,7 +370,7 @@ section, footer { scroll-margin-top: var(--hdr); }
   :root { --hdr: 61.2px; }
   .hdr__logo { font-size: 1.3rem; }
   .hdr__mark { width: 30.6px; height: 30.6px; }
-  .case__slot { position: static; padding-bottom: 1.25rem; }
+  .case__slot { padding-bottom: 1.25rem; }
   .case { border-radius: 19.8px; }
   .minis { grid-template-columns: 1fr; }
   .mini { padding: 1.25rem; gap: 1rem; }
