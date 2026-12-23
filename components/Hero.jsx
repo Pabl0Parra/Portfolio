@@ -3,8 +3,9 @@ import { greetings, professionalProjects, projects } from '../portfolio';
 
 const ease = [0.22, 1, 0.36, 1];
 // real screens from professional and personal projects, interleaved for variety
-const pro = professionalProjects.flatMap((p) => (p.images || []).map((im) => [im.src, `${p.name}: ${im.label}`]));
-const personal = projects.map((p) => [p.image, p.name]);
+const pro = professionalProjects.flatMap((p) =>
+  (p.images || []).map((im) => ({ src: im.src, alt: `${p.name}: ${im.label}`, name: p.name, kind: 'Professional project', href: '#work' })));
+const personal = projects.map((p) => ({ src: p.image, alt: p.name, name: p.name, kind: 'Personal project', href: '#projects' }));
 const tiles = Array.from({ length: Math.max(pro.length, personal.length) }, (_, i) => [pro[i], personal[i]])
   .flat()
   .filter(Boolean);
@@ -61,11 +62,23 @@ export default function Hero() {
         transition={{ delay: 0.7, duration: 1.1, ease }}
       >
         <div className="tiles__track">
-          {[...tiles, ...tiles].map(([src, alt], i) => (
-            <figure key={i} className="tile" aria-hidden={i >= tiles.length}>
-              <img src={src} alt={i >= tiles.length ? '' : alt} loading={i < 6 ? 'eager' : 'lazy'} />
-            </figure>
-          ))}
+          {[...tiles, ...tiles].map((t, i) => {
+            const copy = i >= tiles.length; // second half only makes the loop seamless
+            return (
+              <figure key={i} className="tile" aria-hidden={copy}>
+                <img src={t.src} alt={copy ? '' : t.alt} loading={i < 6 ? 'eager' : 'lazy'} />
+                {/* on hover the tile widens and reveals this caption, as on skysoft.dev */}
+                <figcaption className="tile__cap">
+                  <span className="tile__kind">{t.kind}</span>
+                  <span className="tile__name">{t.name}</span>
+                  <a className="tile__more" href={t.href} tabIndex={copy ? -1 : undefined}>
+                    See more
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </a>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </motion.div>
     </section>

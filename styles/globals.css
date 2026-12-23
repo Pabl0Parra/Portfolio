@@ -124,9 +124,35 @@ section, footer { scroll-margin-top: var(--hdr); }
 .tiles { margin-top: clamp(2.5rem, 6vh, 4rem); }
 .tiles__track { display: flex; gap: 10.8px; width: max-content; animation: slide 100s linear infinite; }
 .tiles:hover .tiles__track { animation-play-state: paused; }
-.tile { margin: 0; flex: 0 0 auto; width: clamp(135px, 15vw, 189px); aspect-ratio: 184 / 300; border-radius: 12.6px; overflow: hidden; background: var(--night); }
-.tile img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.8s var(--ease); }
-.tile:hover img { transform: scale(1.06); }
+/* hover behaviour measured on skysoft.dev: the tile widens about 2.9x at the same height
+   (184 to 540 px), easing out over ~0.6 s, and reveals a caption over a dark gradient */
+.tile {
+  --tw: clamp(135px, 15vw, 189px);
+  position: relative; margin: 0; flex: 0 0 auto;
+  width: var(--tw); height: calc(var(--tw) * 300 / 184);
+  border-radius: 12.6px; overflow: hidden; background: var(--night);
+  transition: width 0.65s var(--ease);
+}
+.tile img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.tile__cap {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 1.6rem 1.7rem; text-align: left; color: #fff;
+  /* dark enough for white text over the light app screenshots too */
+  background: linear-gradient(180deg, rgba(15, 17, 28, 0.82) 0%, rgba(15, 17, 28, 0.55) 50%, rgba(15, 17, 28, 0.75) 100%);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.tile__kind { align-self: flex-start; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; padding-bottom: 0.45rem; border-bottom: 1.5px solid rgba(255, 255, 255, 0.85); }
+.tile__name { margin-top: 1rem; max-width: 20rem; font-size: clamp(1.3rem, 1.9vw, 1.75rem); font-weight: 500; line-height: 1.2; }
+.tile__more {
+  position: absolute; right: 1.6rem; bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.55rem 1.1rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem; font-weight: 600; color: #fff; transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tile__more:hover, .tile__more:focus-visible { background: #fff; color: var(--ink); }
+@media (hover: hover) {
+  .tile:hover { width: calc(var(--tw) * 2.93); }
+  .tile:hover .tile__cap { opacity: 1; transition: opacity 0.35s ease 0.2s; }
+}
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* ------------------------------------------------------------------
@@ -396,4 +422,5 @@ section, footer { scroll-margin-top: var(--hdr); }
   .meteor { display: none; }
   .tiles { overflow-x: auto; }
   .marquee { overflow-x: auto; }
+  .tile { transition: none; }
 }
