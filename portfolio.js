@@ -321,7 +321,6 @@ export const professionalProjects = [
     images: [
       { label: "Data", src: "/img/projects/sailors-app-data.jpg" },
       { label: "Charts", src: "/img/projects/sailors-app-charts.jpg" },
-      { label: "Dark mode", src: "/img/projects/sailors-app-dark.jpg" },
     ],
     stack: ["React", "Google Maps API", "ApexCharts", "Axios"],
   },
